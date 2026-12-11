@@ -123,6 +123,9 @@ main{padding:18px 0 40px}
 .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
 .vipt{color:var(--gold)!important;font-size:20px!important}
 .vipt.board{color:var(--neon)!important;text-shadow:0 0 10px rgba(143,247,236,.45)}
+.roll h4.tal{color:var(--ink);font-size:13px;margin-top:10px}.ri .rr{color:var(--mute)}
+.rini{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;color:var(--mute);font-weight:700}
+#roll-tal{border-color:rgba(143,247,236,.4)}#roll-tal summary span{color:var(--neon)}
 .roll h4.board{color:var(--neon)}.roll h4.donor{color:var(--gold)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,12,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 64px) 24px calc(env(safe-area-inset-bottom) + 40px);animation:lbIn .18s ease-out}
 .lb[hidden]{display:none}
@@ -228,10 +231,15 @@ function prog(list){let t=0,c=0;list.forEach(e=>shotsFor(e).forEach(([k])=>{t++;
 function day(k){const list=E.filter(e=>e.day===k).sort((a,b)=>mins(a.t)-mins(b.t));
  return`<div class="dayhead"><h2 class="disp">${D[k].label}</h2><span>${D[k].short}</span></div>
  <div class="flags"><h3>Producer notes</h3><ul>${FLAGS[k].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- ${rollins(k)}${prog(list)}${list.map(slot).join("")}`}
+ ${talroll(k)}${rollins(k)}${prog(list)}${list.map(slot).join("")}`}
+function talent(k){const out=[],seen=new Set();const add=(n,r,e)=>{if(seen.has(n))return;seen.add(n);const m=E.flatMap(x=>x.ph||[]).find(([f,c])=>c===n);out.push({n,r,e,f:m&&m[0],key:n.toLowerCase().replace(/[^a-z]/g,"")})};
+ E.filter(e=>e.day===k).sort((a,b)=>mins(a.t)-mins(b.t)).forEach(e=>{(e.qa||[]).forEach(n=>add(n,(e.roles&&e.roles[n]?e.roles[n]+" · ":"")+"Q&A",e));if(e.mod)add(e.mod.replace("TCM's ",""),"Moderator",e);(e.guests||[]).forEach(n=>add(n,"Panel",e));if(e.id==="si")add("Paul Cilione","Lily Tomlin's chaperone",e)});return out}
+function talroll(k){const T=talent(k),got=T.filter(t=>store[k+"-tal-"+t.key]).length;
+ const groups=[...new Set(T.map(t=>t.e.id))].map(id=>{const e=E.find(x=>x.id===id);return`<h4 class="tal">${esc(ft(e.pc||e.t))} · ${esc(e.title)}</h4>`+T.filter(t=>t.e.id===id).map(t=>{const ini=t.n.split(" ").map(w=>w[0]).slice(0,2).join("");return`<div class="ri">${t.f?`<img src="f/${t.f}.jpg" alt="${esc(t.n)}" loading="lazy" data-zoom="${t.f}" data-n="${esc(t.n)}" data-r="${esc(t.r+" · "+e.title)}">`:`<span class="rini">${esc(ini)}</span>`}<div><b>${esc(t.n)}</b><small class="rr">${esc(t.r)}</small></div><label class="chk"><input type="checkbox" data-k="${k}-tal-${t.key}" ${store[k+"-tal-"+t.key]?"checked":""} aria-label="Got ${esc(t.n)} in a photo call"><span>Got</span></label></div>`}).join("")}).join("");
+ return`<details class="roll" id="roll-tal"><summary><span>${D[k].label} talent photo roll call</span><em>${got} of ${T.length} got</em></summary>${groups}</details>`}
 function rollins(k){const got=VIPS.filter(v=>store[k+"-vip-"+v.f]).length;
  const grp=(g,t)=>`<h4 class="${g}">${t}</h4>`+VIPS.filter(v=>v.g===g).map(v=>`<div class="ri"><img src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><div><b>${esc(v.n)}</b>${v.note?`<small class="tbd">${esc(v.note)}</small>`:""}</div><label class="chk"><input type="checkbox" data-k="${k}-vip-${v.f}" ${store[k+"-vip-"+v.f]?"checked":""} aria-label="Got ${esc(v.n)} in a photo call"><span>Got</span></label></div>`).join("");
- return`<details class="roll"><summary><span>Board &amp; donors to roll into photo calls</span><em>${got} of ${VIPS.length} got</em></summary>${grp("board","IndieCollect board")}${grp("donor","Major donors · VIP ticket holders")}</details>`}
+ return`<details class="roll" id="roll-vip"><summary><span>Board &amp; donors to roll into photo calls</span><em>${got} of ${VIPS.length} got</em></summary>${grp("board","IndieCollect board")}${grp("donor","Major donors · VIP ticket holders")}</details>`}
 
 let ff="all";
 function faces(q=""){const p=[];
@@ -270,7 +278,7 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show
 $(".tabs").addEventListener("keydown",ev=>{const o=["fri","sat","sun","faces"];let i=o.indexOf(cur);
  if(ev.key==="ArrowRight")i=(i+1)%4;else if(ev.key==="ArrowLeft")i=(i+3)%4;else return;show(o[i]);document.getElementById("t-"+o[i]).focus()});
 $("#view").addEventListener("change",ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(!k)return;
- if(ev.target.checked)store[k]=1;else delete store[k];save();if(k.includes("-vip-")){const em=$(".roll summary em");if(em)em.textContent=VIPS.filter(v=>store[cur+"-vip-"+v.f]).length+" of "+VIPS.length+" got";return}const p=$(".prog");if(p&&cur!=="faces")p.outerHTML=prog(E.filter(e=>e.day===cur))});
+ if(ev.target.checked)store[k]=1;else delete store[k];save();if(k.includes("-vip-")){const em=$("#roll-vip summary em");if(em)em.textContent=VIPS.filter(v=>store[cur+"-vip-"+v.f]).length+" of "+VIPS.length+" got";return}if(k.includes("-tal-")){const T=talent(cur),em=$("#roll-tal summary em");if(em)em.textContent=T.filter(t=>store[cur+"-tal-"+t.key]).length+" of "+T.length+" got";return}const p=$(".prog");if(p&&cur!=="faces")p.outerHTML=prog(E.filter(e=>e.day===cur))});
 $("#view").addEventListener("click",ev=>{const z=ev.target.closest("[data-zoom]");if(z){ev.stopPropagation();openLb(z);return}const f=ev.target.closest(".face");if(!f)return;if(!f.dataset.go){const z=f.querySelector("[data-zoom]");if(z)openLb(z);return}const[d,a]=f.dataset.go.split("#");show(d,a)});
 let lastFocus=null;
 function openLb(z){lastFocus=z;$("#lbi").src="f/"+z.dataset.zoom+".jpg";$("#lbi").alt=z.dataset.n||"VIP photo";$("#lbn").textContent=z.dataset.n||"VIP photo";$("#lbr").textContent=z.dataset.r||"";$("#lb").hidden=false;document.body.style.overflow="hidden";$("#lbx").focus()}
