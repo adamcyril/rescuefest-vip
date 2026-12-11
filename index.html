@@ -122,6 +122,8 @@ main{padding:18px 0 40px}
 .seg button{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--mute);border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
 .vipt{color:var(--gold)!important;font-size:20px!important}
+.vipt.board{color:var(--neon)!important;text-shadow:0 0 10px rgba(143,247,236,.45)}
+.roll h4.board{color:var(--neon)}.roll h4.donor{color:var(--gold)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,12,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 64px) 24px calc(env(safe-area-inset-bottom) + 40px);animation:lbIn .18s ease-out}
 .lb[hidden]{display:none}
 .lb img{width:min(88vw,420px);max-height:62vh;object-fit:contain;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 40px rgba(143,247,236,.18);background:var(--bg2)}
@@ -228,7 +230,7 @@ function day(k){const list=E.filter(e=>e.day===k).sort((a,b)=>mins(a.t)-mins(b.t
  <div class="flags"><h3>Producer notes</h3><ul>${FLAGS[k].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
  ${rollins(k)}${prog(list)}${list.map(slot).join("")}`}
 function rollins(k){const got=VIPS.filter(v=>store[k+"-vip-"+v.f]).length;
- const grp=(g,t)=>`<h4>${t}</h4>`+VIPS.filter(v=>v.g===g).map(v=>`<div class="ri"><img src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><div><b>${esc(v.n)}</b>${v.note?`<small class="tbd">${esc(v.note)}</small>`:""}</div><label class="chk"><input type="checkbox" data-k="${k}-vip-${v.f}" ${store[k+"-vip-"+v.f]?"checked":""} aria-label="Got ${esc(v.n)} in a photo call"><span>Got</span></label></div>`).join("");
+ const grp=(g,t)=>`<h4 class="${g}">${t}</h4>`+VIPS.filter(v=>v.g===g).map(v=>`<div class="ri"><img src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><div><b>${esc(v.n)}</b>${v.note?`<small class="tbd">${esc(v.note)}</small>`:""}</div><label class="chk"><input type="checkbox" data-k="${k}-vip-${v.f}" ${store[k+"-vip-"+v.f]?"checked":""} aria-label="Got ${esc(v.n)} in a photo call"><span>Got</span></label></div>`).join("");
  return`<details class="roll"><summary><span>Board &amp; donors to roll into photo calls</span><em>${got} of ${VIPS.length} got</em></summary>${grp("board","IndieCollect board")}${grp("donor","Major donors · VIP ticket holders")}</details>`}
 
 let ff="all";
@@ -240,7 +242,7 @@ function faces(q=""){const p=[];
  p.forEach(x=>x.k="talent");VIPS.forEach(v=>p.push({n:v.n,r:v.r+(v.note?" · "+v.note:""),v,k:"vip"}));
  const Q=q.trim().toLowerCase();
  const L=p.filter(x=>(ff==="all"||x.k===ff)&&(!Q||(x.n+" "+x.r).toLowerCase().includes(Q))).sort((a,b)=>a.n.split(" ").pop().localeCompare(b.n.split(" ").pop()));
- return L.length?L.map(x=>{if(x.v){const v=x.v;return`<div class="face"><img class="av" src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><span class="n">${esc(v.n)}</span><span class="r">${esc(x.r)}</span><span class="w"><span class="disp vipt">${v.g==="board"?"Board":"Donor"}</span></span></div>`}const t=x.e.pc||x.e.t;const m=(x.e.ph||[]).find(([f,c])=>c&&c.includes(x.n));const ini=x.n.split(" ").map(w=>w[0]).slice(0,2).join("");return`<div class="face" data-go="${x.e.day}#${x.e.id}">${m?`<img class="av" src="f/${m[0]}.jpg" alt="${esc(x.n)}" loading="lazy" data-zoom="${m[0]}" data-n="${esc(x.n)}" data-r="${esc(x.r)}">`:`<span class="av no">${esc(ini)}</span>`}<span class="n">${esc(x.n)}</span><span class="r">${esc(x.r)}</span>
+ return L.length?L.map(x=>{if(x.v){const v=x.v;return`<div class="face"><img class="av" src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><span class="n">${esc(v.n)}</span><span class="r">${esc(x.r)}</span><span class="w"><span class="disp vipt ${v.g}">${v.g==="board"?"Board":"Donor"}</span></span></div>`}const t=x.e.pc||x.e.t;const m=(x.e.ph||[]).find(([f,c])=>c&&c.includes(x.n));const ini=x.n.split(" ").map(w=>w[0]).slice(0,2).join("");return`<div class="face" data-go="${x.e.day}#${x.e.id}">${m?`<img class="av" src="f/${m[0]}.jpg" alt="${esc(x.n)}" loading="lazy" data-zoom="${m[0]}" data-n="${esc(x.n)}" data-r="${esc(x.r)}">`:`<span class="av no">${esc(ini)}</span>`}<span class="n">${esc(x.n)}</span><span class="r">${esc(x.r)}</span>
   <span class="w"><span class="disp">${esc(ft(t))}</span><small>${esc(D[x.e.day].short)}${x.e.pc?" · photo call":""}</small></span></div>`}).join(""):'<p class="empty">No one by that name on the VIP sheet</p>'}
 
 let cur="fri";
