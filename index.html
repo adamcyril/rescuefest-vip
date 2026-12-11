@@ -106,6 +106,22 @@ main{padding:18px 0 40px}
 .ph img{display:block;width:96px;height:120px;object-fit:cover;object-position:50% 20%;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
 .ph figcaption{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.3}
 .ph img{cursor:zoom-in}
+.roll{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden}
+.roll summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;min-height:52px;font-weight:600}
+.roll summary::-webkit-details-marker{display:none}
+.roll summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.roll[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.roll summary em{font-style:normal;font-weight:500;color:var(--gold);font-size:13px;white-space:nowrap;margin-left:auto}
+.roll h4{margin:4px 14px 2px;font-size:12px;font-weight:700;color:var(--coral)}
+.ri{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.ri img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1px solid var(--line);cursor:zoom-in;background:var(--bg2)}
+.ri b{display:block;font-weight:600}.ri small{display:block;font-size:12px;line-height:1.3;margin-top:2px}
+.ri .chk{font-size:14px;color:var(--mute)}
+.ri .chk input:checked+span{text-decoration:none;color:var(--neon)}
+.seg{display:flex;gap:6px;margin:-4px 0 12px;flex-wrap:wrap}
+.seg button{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--mute);border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.vipt{color:var(--gold)!important;font-size:20px!important}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,12,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 64px) 24px calc(env(safe-area-inset-bottom) + 40px);animation:lbIn .18s ease-out}
 .lb[hidden]{display:none}
 .lb img{width:min(88vw,420px);max-height:62vh;object-fit:contain;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 40px rgba(143,247,236,.18);background:var(--bg2)}
@@ -171,10 +187,11 @@ const E=[
  {id:"cr",day:"sun",t:"19:30",pc:"19:00",type:"Screening",title:"Citizen Ruth",by:"Alexander Payne",
   qa:["Alexander Payne"],mod:"TCM's Ben Mankiewicz",ph:[["alexanderpayne","Alexander Payne"],["benmankiewicz","Ben Mankiewicz"]]}
 ];
+const VIPS=[["David Leitner","board","vip-davidleitner"],["Rhoda Dunn","board","vip-rhodadunn","Photo in the sheet shows 2 people. Confirm which is Rhoda."],["Ted Hope","board","vip-tedhope"],["John Ptak","board","vip-johnptak"],["Catherine Wyler","board","vip-catherinewyler"],["Whitney Green","donor","vip-whitneygreen"],["Christine Burrill","donor","vip-christineburrill"],["Michael Donnelly","donor","vip-michaeldonnelly"],["Les Guthman","donor","vip-lesguthman"],["Jan Oxenberg","donor","vip-janoxenberg"],["Peggy Rajski","donor","vip-peggyrajski"],["Nancy Schreiber","donor","vip-nancyschreiber"],["Karen Schwartzman","donor","vip-karenschwartzman"]].map(([n,g,f,note])=>({n,g,f,note,r:g==="board"?"IndieCollect board":"Major donor · VIP ticket holder"}));
 const FLAGS={
- fri:["One event tonight. 6:30 photo call for Joe Berlinger, 30 min before Brother's Keeper. Get Berlinger with moderator Brett Morgen."],
- sat:["Noon roundtable kicks off the day: run-and-gun panel, get a wide plus singles.","Black Star at 2:30 has no photo call or Q&A listed. Coverage and room shots only.","Girls Town photo call 4:30, then School Daze photo call 7:00.","School Daze is the biggest group shot of the weekend: 8 guests. Pre-plan the line-up and a tight two-row frame."],
- sun:["Lily Tomlin Q&A after the 2:00 screening, moderated by Ed Carter. No photo call time listed: confirm with Paul Cilione.","Paris Was a Woman moderator is still TBD on the VIP sheet.","Citizen Ruth photo call 7:00: Alexander Payne with Ben Mankiewicz."]
+ fri:["Board members and major donors are in the house. Pull them into photo calls: list just below.","One event tonight. 6:30 photo call for Joe Berlinger, 30 min before Brother's Keeper. Get Berlinger with moderator Brett Morgen."],
+ sat:["Board members and major donors are in the house. Pull them into photo calls: list just below.","Noon roundtable kicks off the day: run-and-gun panel, get a wide plus singles.","Black Star at 2:30 has no photo call or Q&A listed. Coverage and room shots only.","Girls Town photo call 4:30, then School Daze photo call 7:00.","School Daze is the biggest group shot of the weekend: 8 guests. Pre-plan the line-up and a tight two-row frame."],
+ sun:["Board members and major donors are in the house. Pull them into photo calls: list just below.","Lily Tomlin Q&A after the 2:00 screening, moderated by Ed Carter. No photo call time listed: confirm with Paul Cilione.","Paris Was a Woman moderator is still TBD on the VIP sheet.","Citizen Ruth photo call 7:00: Alexander Payne with Ben Mankiewicz."]
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -209,23 +226,29 @@ function prog(list){let t=0,c=0;list.forEach(e=>shotsFor(e).forEach(([k])=>{t++;
 function day(k){const list=E.filter(e=>e.day===k).sort((a,b)=>mins(a.t)-mins(b.t));
  return`<div class="dayhead"><h2 class="disp">${D[k].label}</h2><span>${D[k].short}</span></div>
  <div class="flags"><h3>Producer notes</h3><ul>${FLAGS[k].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- ${prog(list)}${list.map(slot).join("")}`}
+ ${rollins(k)}${prog(list)}${list.map(slot).join("")}`}
+function rollins(k){const got=VIPS.filter(v=>store[k+"-vip-"+v.f]).length;
+ const grp=(g,t)=>`<h4>${t}</h4>`+VIPS.filter(v=>v.g===g).map(v=>`<div class="ri"><img src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><div><b>${esc(v.n)}</b>${v.note?`<small class="tbd">${esc(v.note)}</small>`:""}</div><label class="chk"><input type="checkbox" data-k="${k}-vip-${v.f}" ${store[k+"-vip-"+v.f]?"checked":""} aria-label="Got ${esc(v.n)} in a photo call"><span>Got</span></label></div>`).join("");
+ return`<details class="roll"><summary><span>Board &amp; donors to roll into photo calls</span><em>${got} of ${VIPS.length} got</em></summary>${grp("board","IndieCollect board")}${grp("donor","Major donors · VIP ticket holders")}</details>`}
 
+let ff="all";
 function faces(q=""){const p=[];
  E.forEach(e=>{(e.qa||[]).forEach(n=>p.push({n,r:(e.roles&&e.roles[n]?e.roles[n]+" · ":"")+"Q&A · "+e.title,e}));
   if(e.mod)p.push({n:e.mod.replace("TCM's ",""),r:"Moderator"+(e.mod.startsWith("TCM")?" (TCM)":"")+" · "+e.title,e});
   (e.guests||[]).forEach(n=>p.push({n,r:"Panel · Reel Resistance",e}))});
  p.push({n:"Paul Cilione",r:"Lily Tomlin's chaperone · Search for Signs",e:E.find(x=>x.id==="si")});
+ p.forEach(x=>x.k="talent");VIPS.forEach(v=>p.push({n:v.n,r:v.r+(v.note?" · "+v.note:""),v,k:"vip"}));
  const Q=q.trim().toLowerCase();
- const L=p.filter(x=>!Q||(x.n+" "+x.r).toLowerCase().includes(Q)).sort((a,b)=>a.n.split(" ").pop().localeCompare(b.n.split(" ").pop()));
- return L.length?L.map(x=>{const t=x.e.pc||x.e.t;const m=(x.e.ph||[]).find(([f,c])=>c&&c.includes(x.n));const ini=x.n.split(" ").map(w=>w[0]).slice(0,2).join("");return`<div class="face" data-go="${x.e.day}#${x.e.id}">${m?`<img class="av" src="f/${m[0]}.jpg" alt="${esc(x.n)}" loading="lazy" data-zoom="${m[0]}" data-n="${esc(x.n)}" data-r="${esc(x.r)}">`:`<span class="av no">${esc(ini)}</span>`}<span class="n">${esc(x.n)}</span><span class="r">${esc(x.r)}</span>
+ const L=p.filter(x=>(ff==="all"||x.k===ff)&&(!Q||(x.n+" "+x.r).toLowerCase().includes(Q))).sort((a,b)=>a.n.split(" ").pop().localeCompare(b.n.split(" ").pop()));
+ return L.length?L.map(x=>{if(x.v){const v=x.v;return`<div class="face"><img class="av" src="f/${v.f}.jpg" alt="${esc(v.n)}" loading="lazy" data-zoom="${v.f}" data-n="${esc(v.n)}" data-r="${esc(v.r)}"><span class="n">${esc(v.n)}</span><span class="r">${esc(x.r)}</span><span class="w"><span class="disp vipt">${v.g==="board"?"Board":"Donor"}</span></span></div>`}const t=x.e.pc||x.e.t;const m=(x.e.ph||[]).find(([f,c])=>c&&c.includes(x.n));const ini=x.n.split(" ").map(w=>w[0]).slice(0,2).join("");return`<div class="face" data-go="${x.e.day}#${x.e.id}">${m?`<img class="av" src="f/${m[0]}.jpg" alt="${esc(x.n)}" loading="lazy" data-zoom="${m[0]}" data-n="${esc(x.n)}" data-r="${esc(x.r)}">`:`<span class="av no">${esc(ini)}</span>`}<span class="n">${esc(x.n)}</span><span class="r">${esc(x.r)}</span>
   <span class="w"><span class="disp">${esc(ft(t))}</span><small>${esc(D[x.e.day].short)}${x.e.pc?" · photo call":""}</small></span></div>`}).join(""):'<p class="empty">No one by that name on the VIP sheet</p>'}
 
 let cur="fri";
 function show(v,anchor){cur=v;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
  const m=$("#view");
- if(v==="faces"){m.innerHTML=`<div class="dayhead"><h2 class="disp">Faces</h2><span>Tap a name to jump</span></div><input class="search" id="q" type="search" placeholder="Search a name or film" autocomplete="off"><div id="fl">${faces()}</div>`;
-  $("#q").addEventListener("input",ev=>{$("#fl").innerHTML=faces(ev.target.value)})}
+ if(v==="faces"){m.innerHTML=`<div class="dayhead"><h2 class="disp">Faces</h2><span>Tap a name to jump</span></div><input class="search" id="q" type="search" placeholder="Search a name or film" autocomplete="off"><div class="seg" role="group" aria-label="Filter">${[["all","Everyone"],["talent","Talent"],["vip","Board &amp; donors"]].map(([k,l])=>`<button data-ff="${k}" aria-pressed="${ff===k}">${l}</button>`).join("")}</div><div id="fl">${faces()}</div>`;
+  $("#q").addEventListener("input",ev=>{$("#fl").innerHTML=faces(ev.target.value)});
+  m.querySelectorAll("[data-ff]").forEach(b=>b.addEventListener("click",()=>{ff=b.dataset.ff;m.querySelectorAll("[data-ff]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#fl").innerHTML=faces($("#q").value)}))}
  else m.innerHTML=day(v);
  try{localStorage.setItem("rf-tab",v)}catch(e){}
  if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
@@ -245,8 +268,8 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>show
 $(".tabs").addEventListener("keydown",ev=>{const o=["fri","sat","sun","faces"];let i=o.indexOf(cur);
  if(ev.key==="ArrowRight")i=(i+1)%4;else if(ev.key==="ArrowLeft")i=(i+3)%4;else return;show(o[i]);document.getElementById("t-"+o[i]).focus()});
 $("#view").addEventListener("change",ev=>{const k=ev.target.dataset&&ev.target.dataset.k;if(!k)return;
- if(ev.target.checked)store[k]=1;else delete store[k];save();const p=$(".prog");if(p&&cur!=="faces")p.outerHTML=prog(E.filter(e=>e.day===cur))});
-$("#view").addEventListener("click",ev=>{const z=ev.target.closest("[data-zoom]");if(z){ev.stopPropagation();openLb(z);return}const f=ev.target.closest(".face");if(!f)return;const[d,a]=f.dataset.go.split("#");show(d,a)});
+ if(ev.target.checked)store[k]=1;else delete store[k];save();if(k.includes("-vip-")){const em=$(".roll summary em");if(em)em.textContent=VIPS.filter(v=>store[cur+"-vip-"+v.f]).length+" of "+VIPS.length+" got";return}const p=$(".prog");if(p&&cur!=="faces")p.outerHTML=prog(E.filter(e=>e.day===cur))});
+$("#view").addEventListener("click",ev=>{const z=ev.target.closest("[data-zoom]");if(z){ev.stopPropagation();openLb(z);return}const f=ev.target.closest(".face");if(!f)return;if(!f.dataset.go){const z=f.querySelector("[data-zoom]");if(z)openLb(z);return}const[d,a]=f.dataset.go.split("#");show(d,a)});
 let lastFocus=null;
 function openLb(z){lastFocus=z;$("#lbi").src="f/"+z.dataset.zoom+".jpg";$("#lbi").alt=z.dataset.n||"VIP photo";$("#lbn").textContent=z.dataset.n||"VIP photo";$("#lbr").textContent=z.dataset.r||"";$("#lb").hidden=false;document.body.style.overflow="hidden";$("#lbx").focus()}
 function closeLb(){$("#lb").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
